@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jibin | Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --accent-blue: #6d9eff;
+            --accent-violet: #a78bfa;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Hide default for custom cursor */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .heading-font {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Custom Cursor --- */
+        .cursor-dot, .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue);
+            transition: transform 0.1s ease-out;
+        }
+
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent-violet);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+        }
+
+        .cursor-ring.hovered {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(167, 139, 250, 0.1);
+            border-color: transparent;
+        }
+
+        /* --- Ambient Background Effects --- */
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 400px; height: 400px; background: var(--accent-blue); top: -100px; left: -100px; }
+        .orb-2 { width: 350px; height: 350px; background: var(--accent-violet); right: -50px; top: 40%; animation-delay: -5s; }
+        .orb-3 { width: 500px; height: 500px; background: var(--accent-blue); bottom: -200px; left: 20%; opacity: 0.4; animation-delay: -10s; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* --- Layout & Glassmorphism --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(109, 158, 255, 0.1);
+            border-color: rgba(167, 139, 250, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(10, 10, 15, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- Common Section Styles --- */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, var(--accent-violet), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            font-family: 'Syne', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-violet));
+            color: #fff;
+            box-shadow: 0 0 20px rgba(109, 158, 255, 0.4);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.6);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-blue);
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .about-image-standin {
+            width: 100%;
+            height: 400px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(109, 158, 255, 0.1), rgba(167, 139, 250, 0.1));
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            color: rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .about-image-standin::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, transparent, var(--bg));
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-link {
+            color: var(--accent-violet);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .project-card:hover .project-link {
+            gap: 0.8rem;
+        }
+
+        /* --- Tech Stack Section --- */
+        .tech-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .tech-badge {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .tech-badge:nth-child(even) {
+            animation-duration: 6s;
+            animation-delay: 1s;
+        }
+        
+        .tech-badge:hover {
+            background: rgba(109, 158, 255, 0.1);
+            border-color: var(--accent-blue);
+            transform: scale(1.1) translateY(-10px);
+            box-shadow: 0 10px 20px rgba(109, 158, 255, 0.2);
+            color: #fff;
+        }
+
+        .tech-badge span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-violet);
+            box-shadow: 0 0 10px var(--accent-violet);
+        }
+
+        /* --- Contact Section --- */
+        #contact {
+            text-align: center;
+        }
+        
+        .contact-wrap {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-wrap p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            background: rgba(167, 139, 250, 0.1);
+            border-color: var(--accent-violet);
+            transform: scale(1.02);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Animations (Scroll Reveal) --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            nav { padding: 1rem; width: 95%; }
+            nav ul { display: none; /* simple mobile simplification */ }
+            .cursor-dot, .cursor-ring { display: none; }
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- Background Effects -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">JIBIN</div>
+        <ul>
+            <li><a href="#about" class="hover-target">About</a></li>
+            <li><a href="#projects" class="hover-target">Projects</a></li>
+            <li><a href="#tech-stack" class="hover-target">Tech</a></li>
+            <li><a href="#contact" class="hover-target">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="container hero-content fade-in">
+                <span class="hero-subtitle">Jibin Joshy Thomas</span>
+                <h1 class="hero-title">Engineering the<br>Antigravity Web.</h1>
+                <p class="hero-desc">23-year-old Software Engineer & CS Student at UCLan. Building dark, cinematic, and premium digital experiences.</p>
+                <div class="cta-group">
+                    <a href="#projects" class="btn btn-primary hover-target">View Work</a>
+                    <a href="#contact" class="btn btn-secondary hover-target">Let's Talk</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title fade-in">About Me</h2>
+                <div class="about-grid">
+                    <div class="about-text fade-in">
+                        <p>Hello! I'm Jibin, a driven software engineer with a deep passion for crafting flawless user interfaces and robust backend systems. Currently pursuing my Computer Science degree at UCLan.</p>
+                        <p>I specialize in building intelligent applications that bridge the gap between complex functionality and stunning, intuitive design, drawing heavy inspiration from modern "Apple-style" aesthetics, glassmorphism, and seamless interactions.</p>
+                        <p>When I'm not coding, I'm constantly learning new frameworks and exploring the boundaries of modern web architecture to build experiences that feel like magic.</p>
+                    </div>
+                    <div class="glass-panel about-image-standin fade-in">
+                        &lt; J /&gt;
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title fade-in">Featured Projects</h2>
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="glass-panel project-card fade-in">
+                        <h3>Smart Movie Recommender</h3>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Flask</span>
+                            <span class="tag">Machine Learning</span>
+                        </div>
+                        <p>An intelligent movie recommendation engine that processes user preferences in real-time. Features heavy algorithmic optimizations including TTLCache and Gunicorn cold-start fixes.</p>
+                        <a href="#" class="project-link hover-target">Explore <span>→</span></a>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="glass-panel project-card fade-in delay-1">
+                        <h3>Smart Home Automation Manager</h3>
+                        <div class="project-tags">
+                            <span class="tag">IoT</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">React</span>
+                        </div>
+                        <p>A centralized dashboard for controlling IoT devices across the home. Employs real-time WebSockets to deliver sub-second latency for monitoring and control modules.</p>
+                        <a href="#" class="project-link hover-target">Explore <span>→</span></a>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="glass-panel project-card fade-in delay-2">
+                        <h3>AR Indoor Navigation App</h3>
+                        <div class="project-tags">
+                            <span class="tag">Swift</span>
+                            <span class="tag">ARKit</span>
+                            <span class="tag">iOS</span>
+                        </div>
+                        <p>An iOS Augmented Reality application enabling precise indoor wayfinding for university campuses and large venues, utilizing spatial mapping and core location.</p>
+                        <a href="#" class="project-link hover-target">Explore <span>→</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section id="tech-stack">
+            <div class="container">
+                <h2 class="section-title fade-in text-center" style="text-align: center;">Tech Arsenal</h2>
+                <div class="tech-container fade-in">
+                    <div class="tech-badge"><span></span> JavaScript / TS</div>
+                    <div class="tech-badge"><span></span> React & Next.js</div>
+                    <div class="tech-badge"><span></span> Python & Flask</div>
+                    <div class="tech-badge"><span></span> Node.js</div>
+                    <div class="tech-badge"><span></span> Swift (iOS)</div>
+                    <div class="tech-badge"><span></span> MongoDB</div>
+                    <div class="tech-badge"><span></span> SQL</div>
+                    <div class="tech-badge"><span></span> AWS</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container contact-wrap glass-panel fade-in">
+                <h2 class="section-title" style="margin-bottom: 1rem;">Let's Connect</h2>
+                <p>Currently open for new opportunities. Let's build something incredible together.</p>
+                <div class="contact-cards">
+                    <a href="mailto:hello@example.com" class="contact-card hover-target">
+                        📧 hello@example.com
+                    </a>
+                    <a href="#" class="contact-card hover-target">
+                        💼 linkedin.com/in/jibinjoshythomas
+                    </a>
+                    <a href="#" class="contact-card hover-target">
+                        🐙 github.com/jibinjoshythomas
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Jibin Joshy Thomas. Engineered with precision.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Custom Cursor Logic
+        const dot = document.querySelector('.cursor-dot');
+        const ring = document.querySelector('.cursor-ring');
+        
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+        
+        // Hide cursor dot on touch devices
+        if (window.matchMedia("(pointer: coarse)").matches) {
+            dot.style.display = 'none';
+            ring.style.display = 'none';
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Immediately move the dot
+            dot.style.left = mouseX + 'px';
+            dot.style.top = mouseY + 'px';
+        });
+
+        // Smooth follow for the ring
+        function animateCursor() {
+            let dx = mouseX - ringX;
+            let dy = mouseY - ringY;
+            
+            ringX += dx * 0.15; // Smoothness factor
+            ringY += dy * 0.15;
+            
+            ring.style.left = ringX + 'px';
+            ring.style.top = ringY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover Effect on Links and Buttons
+        const hoverTargets = document.querySelectorAll('.hover-target, a, button');
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                ring.classList.add('hovered');
+                dot.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            });
+            target.addEventListener('mouseleave', () => {
+                ring.classList.remove('hovered');
+                dot.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
+        });
+
+        // Intersection Observer for Scroll Fade-ins
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Optional Navbar backdrop blur optimization string scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 10, 15, 0.8)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 15, 0.6)';
+            }
+        });
+    </script>
+</body>
+</html>
